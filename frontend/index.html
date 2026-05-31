@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WindowPilot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="2" y="2" width="24" height="24" rx="4" stroke="#00f0ff" stroke-width="2"/>
+          <rect x="6" y="6" width="6" height="6" rx="1" fill="#00f0ff" opacity="0.8"/>
+          <rect x="16" y="6" width="6" height="6" rx="1" fill="#00f0ff" opacity="0.4"/>
+          <rect x="6" y="16" width="6" height="6" rx="1" fill="#00f0ff" opacity="0.4"/>
+          <rect x="16" y="16" width="6" height="6" rx="1" fill="#00f0ff" opacity="0.8"/>
+        </svg>
+        <h1>WINDOWPILOT</h1>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="window-count" id="windowCount">0 windows</span>
+      <button class="btn-icon" id="btnRefresh" title="Refresh">
+        <svg width="14" height="14" viewBox="0 0 18 18"><path d="M9 2a7 7 0 0 0-4.95 11.95l1.41-1.41A5 5 0 1 1 14 9h2a7 7 0 0 0-7-7z" fill="currentColor"/><path d="M9 5v4l3 2 .5-.87L10 8.5V5H9z" fill="currentColor" opacity="0.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0">
+      <div class="banner-split">
+        <div class="active-banner" id="activeBanner">
+          <div class="active-label">ACTIVE</div>
+          <div class="active-info" id="activeInfo">
+            <div class="active-icon" id="activeIcon"></div>
+            <div class="active-details">
+              <div class="active-title" id="activeTitle">-</div>
+              <div class="active-process" id="activeProcess">-</div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-banner" id="statsBanner">
+          <div class="stat-item">
+            <div class="stat-label">CPU</div>
+            <div class="stat-bar-bg"><div class="stat-bar" id="cpuBar"></div></div>
+            <div class="stat-value" id="cpuValue">0%</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">MEM</div>
+            <div class="stat-bar-bg"><div class="stat-bar mem-bar" id="memBar"></div></div>
+            <div class="stat-value" id="memValue">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex:1;min-height:0">
+        <!-- Left panel: Apps (2/3) + Pinned (1/3) -->
+        <div class="panel-left">
+          <div class="panel-scroll" id="appsScroll">
+            <div id="appSection" class="section">
+              <div class="section-header">
+                <svg class="sec-icon" viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="8" rx="1" stroke="currentColor" fill="none" stroke-width="1"/><line x1="3" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="0.5"/><circle cx="4" cy="4" r="0.5" fill="currentColor"/><circle cx="5.5" cy="4" r="0.5" fill="currentColor"/><circle cx="7" cy="4" r="0.5" fill="currentColor"/></svg>
+                应用 APPS
+                <span class="sec-count" id="appCount">0</span>
+              </div>
+              <div class="card-grid" id="appGrid"></div>
+            </div>
+          </div>
+          <div id="pinnedSection" class="section" style="display:none">
+            <div class="section-header">
+              <svg class="sec-icon" viewBox="0 0 12 12"><path d="M6 1L4.5 4.5H1.5l2.5 2L3 10l3-2 3 2-.5-3.5 2-2H7.5L6 1z" fill="none" stroke="currentColor" stroke-width="0.8"/></svg>
+              固定 PINNED
+              <span class="sec-count" id="pinnedCount">0</span>
+            </div>
+            <div class="card-grid" id="pinnedGrid"></div>
+          </div>
+        </div>
+
+        <!-- Right panel: Browser tabs grouped by browser -->
+        <div class="panel-right">
+          <div class="section-header" style="border-bottom-color:var(--border)">
+            <svg class="sec-icon" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" stroke="currentColor" fill="none" stroke-width="1"/><path d="M2 3h8M3 6h6M2 9h8" stroke="currentColor" stroke-width="0.5"/></svg>
+            页签 TABS
+            <span class="sec-count" id="tabCount">0</span>
+          </div>
+          <div class="panel-scroll">
+            <div id="tabGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="action-bar" id="actionBar" style="display:none">
+    <div class="action-info">
+      <span class="selected-count" id="selectedCount">0 selected</span>
+    </div>
+    <div style="display:flex;gap:5px">
+      <button class="btn-primary" id="btnArrange">
+        <svg width="12" height="12" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/></svg>
+        排列 LAYOUT
+      </button>
+      <button class="btn-secondary" id="btnClearSel">清除选择 CLEAR SEL</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal" id="arrangeModal">
+      <div class="modal-header">
+        <h2>布局推荐 LAYOUT RECOMMENDATIONS</h2>
+        <button class="btn-icon modal-close" id="modalClose">
+          <svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="suggestionsContainer">
+        <div class="loading">计算中 CALCULATING...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
